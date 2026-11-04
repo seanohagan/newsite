@@ -30,7 +30,7 @@ const hasDefaultSlot = Astro.slots.has('default');
         </div>
         <ul>
             {!page.data.length && 'No posts found.'}
-            {page.data.map(({slug, data: {date, title, summary, tags}}: CollectionEntry<'blog'>) => (
+            {page.data.map(({id: slug, data: {date, title, summary, tags}}: CollectionEntry<'blog'>) => (
                             <li class="py-4">
                                 <article class="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
                                     <dl>
@@ -47,7 +47,7 @@ const hasDefaultSlot = Astro.slots.has('default');
                                                 </Link>
                                             </h3>
                                             <div class="flex flex-wrap">
-                                                {tags.map(({slug}) =>
+                                                {tags.map(({id: slug}) =>
                                                         <Tag slug={slug}/>
                                                 )}
                                             </div>

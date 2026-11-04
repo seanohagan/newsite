@@ -14,8 +14,6 @@ const {name, avatar, occupation, company, email, github, linkedin, twitter} = As
 import {SITE_METADATA, ITEMS_PER_PAGE} from '@/consts';
 const posts = await getCollection('blog', excludeDrafts).then(sortBlogPosts)
 import {getCollection} from "astro:content";
-import {SITE_METADATA, ITEMS_PER_PAGE} from '@/consts';
-import RootLayout from "@/layouts/RootLayout.astro";
 import Link from "@/components/Link.astro";
 import FormattedDate from "@/components/FormattedDate.astro";
 import Tag from "@/components/Tag.astro";

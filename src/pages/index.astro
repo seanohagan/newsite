@@ -9,10 +9,10 @@ import Tag from "@/components/Tag.astro";
 import News from "@/components/News.astro";
 import {excludeDrafts, sortBlogPosts} from "@/functions";
 
-import {getEntry} from "astro:content"
+import {getEntry, render} from "astro:content"
 import AuthorLayout from "@/layouts/AuthorLayout.astro";
 const author = await getEntry('authors', 'default')
-const {Content} = await author.render();
+const {Content} = await render(author);
 
 
 const posts = await getCollection('blog', excludeDrafts).then(sortBlogPosts)
@@ -24,6 +24,6 @@ import IndexLayout from "@/layouts/IndexLayout.astro";
 
 <IndexLayout content={author.data}>
 	<Content slot="bio"/>
-	<News slot="news">
+	<News slot="news"/>
 </IndexLayout>
 

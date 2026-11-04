@@ -10,9 +10,9 @@ export async function GET(context) {
         title,
         description,
         site: context.site,
-        items: posts.map(({slug, data: {title, summary, tags, date}}) => ({
+        items: posts.map(({id: slug, data: {title, summary, tags, date}}) => ({
             title,
-            categories: tags.map(({slug}) => slug), // TODO: add tags name in the future
+            categories: tags.map(({id: slug}) => slug), // TODO: add tags name in the future
             pubDate: date,
             description: summary,
             link: `/blog/${slug}/`,
